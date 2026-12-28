@@ -6,15 +6,27 @@ Petit jeu de rôle en texte, écrit en python et joué dans le terminal.
 
 Construire un premier projet complet, étape par étape, tout en apprenant à utiliser Git et GitHub.
 
-## Fonctionnalités prévues
+## Fonctionnalités
 
-- Un personnage avec un nom et des points de vie
+- Un personnage avec un nom et 20 points de vie
 - Trois lieux reliés entre eux, à explorer avec des commandes tapées au clavier
-- Un objet à ramasser et un inventaire
-- Une rencontre avec un adversaire, résolue par un jet de dé
+- Une épée rouillée à ramasser et un inventaire
+- Un combat contre un squelette gardien, résolu par des jets de dé
 - Une condition de victoire et une condition de défaite
+
+## Lancement
+
+Depuis le dossier du projet :
+
+```bash
+python3 main.py
+```
+
+Commandes disponibles : `aide`, `regarder`, `nord`, `sud`, `est`,
+`ouest`, `prendre`, `inventaire`, `attaquer` et `quitter`.
 
 ## État du projet
 
-En cours de développement : le jeu n'est pas encore jouable.
-Les instructions de lancement seront ajoutées dès qu'une première version fonctionnera.
+Première version jouable terminée. Ce projet sert aussi de terrain
+d'apprentissage pour Git et GitHub ; des fonctionnalités
+supplémentaires pourront être développées sur des branches.
