@@ -1,3 +1,5 @@
+import random
+
 LIEUX = {
     "oree": {
         "nom": "Orée de la forêt",
@@ -31,6 +33,7 @@ def afficher_aide():
     print("- nord, sud, est, ouest : se déplacer")
     print("- prendre : prendre un objet présent ici")
     print("- inventaire : afficher ton inventaire")
+    print("- attaquer : attaquer l'adversaire présent ici")
     print("- quitter : quitter le jeu")
 
 
@@ -61,6 +64,9 @@ def main():
         "clairiere": ["épée rouillée"],
     }
 
+    points_de_vie_adversaire = 12
+    adversaire_vaincu = False
+
     print(f"\nBienvenue, {nom}.")
     print(f"Points de vie : {points_de_vie}")
 
@@ -79,6 +85,8 @@ def main():
             if commande in sorties:
                 lieu_actuel = sorties[commande]
                 decrire_lieu(lieu_actuel, objets_au_sol)
+                if lieu_actuel == "ruines" and not adversaire_vaincu:
+                    print("Un squelette gardien se dresse devant toi !")
             else:
                 print("Tu ne peux pas aller par là.")
         elif commande == "prendre":
@@ -96,6 +104,33 @@ def main():
                     print(f"- {objet}")
             else:
                 print("\nTon inventaire est vide.")
+        elif commande == "attaquer":
+            if lieu_actuel != "ruines" or adversaire_vaincu:
+                print("Il n'y a aucun adversaire à attaquer ici.")
+            else:
+                jet = random.randint(1, 6)
+                degats = jet + (3 if "épée rouillée" in inventaire else 0)
+                points_de_vie_adversaire -= degats
+                print(f"Tu lances un dé : {jet}.")
+                if "épée rouillée" in inventaire:
+                    print("Ton épée rouillée ajoute 3 dégâts.")
+                print(f"Tu infliges {degats} dégâts au squelette gardien.")
+
+                if points_de_vie_adversaire <= 0:
+                    adversaire_vaincu = True
+                    print("Le squelette s'effondre en un tas d'os.")
+                    print(f"\nVictoire ! Bravo, {nom}, les ruines sont à toi.")
+                    break
+                else:
+                    print(f"Il lui reste {points_de_vie_adversaire} points de vie.")
+                    degats_adversaire = random.randint(1, 6)
+                    points_de_vie -= degats_adversaire
+                    print(f"Le squelette riposte et t'inflige {degats_adversaire} dégâts.")
+                    if points_de_vie <= 0:
+                        print(f"\nDéfaite... {nom} s'effondre dans les ruines.")
+                        break
+                    else:
+                        print(f"Il te reste {points_de_vie} points de vie.")
         elif commande == "quitter":
             print(f"À bientôt, {nom}.")
             break
