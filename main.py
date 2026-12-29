@@ -33,6 +33,7 @@ def afficher_aide():
     print("- nord, sud, est, ouest : se déplacer")
     print("- prendre : prendre un objet présent ici")
     print("- inventaire : afficher ton inventaire")
+    print("- boire : boire une potion de soin")
     print("- attaquer : attaquer l'adversaire présent ici")
     print("- quitter : quitter le jeu")
 
@@ -57,11 +58,12 @@ def main():
     if not nom:
         nom = "Aventurier"
 
-    points_de_vie = 20
+    points_de_vie_max = 20
+    points_de_vie = points_de_vie_max
     lieu_actuel = "oree"
     inventaire = []
     objets_au_sol = {
-        "clairiere": ["épée rouillée"],
+        "clairiere": ["épée rouillée", "potion de soin"],
     }
 
     points_de_vie_adversaire = 12
@@ -104,6 +106,16 @@ def main():
                     print(f"- {objet}")
             else:
                 print("\nTon inventaire est vide.")
+        elif commande == "boire":
+            if "potion de soin" not in inventaire:
+                print("Tu n'as pas de potion de soin.")
+            elif points_de_vie == points_de_vie_max:
+                print("Tu es déjà en pleine forme.")
+            else:
+                inventaire.remove("potion de soin")
+                points_de_vie = min(points_de_vie_max, points_de_vie + 8)
+                print(f"Tu bois la potion et récupères des forces.")
+                print(f"Il te reste {points_de_vie} points de vie.")
         elif commande == "attaquer":
             if lieu_actuel != "ruines" or adversaire_vaincu:
                 print("Il n'y a aucun adversaire à attaquer ici.")
