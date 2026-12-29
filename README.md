@@ -24,7 +24,7 @@ python3 main.py
 ```
 
 Commandes disponibles : `aide`, `regarder`, `nord`, `sud`, `est`,
-`ouest`, `prendre`, `inventaire`, `attaquer` et `quitter`.
+`ouest`, `prendre`, `inventaire`, `sante`, `attaquer` et `quitter`.
 
 ## État du projet
 

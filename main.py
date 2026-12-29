@@ -33,6 +33,7 @@ def afficher_aide():
     print("- nord, sud, est, ouest : se déplacer")
     print("- prendre : prendre un objet présent ici")
     print("- inventaire : afficher ton inventaire")
+    print("- sante : affiche ton nombre de points de vie")
     print("- boire : boire une potion de soin")
     print("- attaquer : attaquer l'adversaire présent ici")
     print("- quitter : quitter le jeu")
@@ -106,6 +107,8 @@ def main():
                     print(f"- {objet}")
             else:
                 print("\nTon inventaire est vide.")
+        elif commande == "sante":
+            print(f"Points de vie : {points_de_vie}/{points_de_vie_max}")
         elif commande == "boire":
             if "potion de soin" not in inventaire:
                 print("Tu n'as pas de potion de soin.")
