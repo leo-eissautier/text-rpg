@@ -52,7 +52,7 @@ def decrire_lieu(lieu_id, objets_au_sol):
 
 
 def main():
-    print("=== Text RPG (test) ===")
+    print("=== Text RPG ===")
 
     nom = input("Quel est le nom de ton personnage ? ").strip()
     if not nom:
