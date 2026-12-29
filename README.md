@@ -11,7 +11,7 @@ Construire un premier projet complet, étape par étape, tout en apprenant à ut
 - Un personnage avec un nom et 20 points de vie
 - Trois lieux reliés entre eux, à explorer avec des commandes tapées au clavier
 - Une épée rouillée à ramasser et un inventaire
-- Une potion de soin à boire pour récupérer des oints de vie
+- Une potion de soin à boire pour récupérer des points de vie
 - Un combat contre un squelette gardien, résolu par des jets de dé
 - Une condition de victoire et une condition de défaite
 
