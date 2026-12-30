@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Kate et fichiers temporaires d'éditeur
+*.kate-swp
+*~
+
+# Système
+.DS_Store
