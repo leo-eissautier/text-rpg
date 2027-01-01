@@ -30,6 +30,7 @@ def afficher_aide():
     print("\nCommandes disponibles :")
     print("- aide : afficher cette aide")
     print("- regarder : décrire le lieu actuel")
+    print("- carte : afficher la carte du monde")
     print("- nord, sud, est, ouest : se déplacer")
     print("- prendre : prendre un objet présent ici")
     print("- inventaire : afficher ton inventaire")
@@ -50,6 +51,18 @@ def decrire_lieu(lieu_id, objets_au_sol):
 
     sorties = ", ".join(lieu["sorties"])
     print(f"Sorties : {sorties}")
+
+def afficher_carte(lieu_actuel):
+    noms_lieux = {cle: LIEUX[cle]["nom"] for cle in LIEUX}
+    noms_lieux["oree"] = "Orée"
+    for lieu in noms_lieux:
+        if lieu_actuel == lieu:
+            noms_lieux[lieu] = "* " + noms_lieux[lieu]
+            break
+
+    print(f"[ {noms_lieux['clairiere']:^11} ] \u2014 [ {noms_lieux['ruines']:^11} ]")
+    print("       |")
+    print(f"[ {noms_lieux['oree']:^11} ]")
 
 
 def main():
@@ -83,6 +96,8 @@ def main():
             afficher_aide()
         elif commande == "regarder":
             decrire_lieu(lieu_actuel, objets_au_sol)
+        elif commande == "carte":
+            afficher_carte(lieu_actuel)
         elif commande in ("nord", "sud", "est", "ouest"):
             sorties = LIEUX[lieu_actuel]["sorties"]
             if commande in sorties:
