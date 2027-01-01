@@ -23,7 +23,7 @@ Depuis le dossier du projet :
 python3 main.py
 ```
 
-Commandes disponibles : `aide`, `regarder`, `nord`, `sud`, `est`,
+Commandes disponibles : `aide`, `regarder`, `carte`, `nord`, `sud`, `est`,
 `ouest`, `prendre`, `inventaire`, `sante`, `boire`, `attaquer` et `quitter`.
 
 ## État du projet
